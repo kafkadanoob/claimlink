@@ -26,6 +26,8 @@ ClaimLink is a **pay-by-link claim** on Monad:
 
 **Equal split mode:** you fronted the whole table → mint N **independent** 1:1 claims (one link per friend). Still not a shared pot — they can all pay in parallel.
 
+**Settlement board:** after equal-split, open `/settlement/{createTxHash}` to see who has settled. Board membership and statuses are decoded from the chain (`EqualClaimsCreated` + `getClaim`) — not localStorage.
+
 ---
 
 ## Hard differentiation
