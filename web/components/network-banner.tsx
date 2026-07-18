@@ -11,10 +11,10 @@ export function NetworkBanner() {
 
   if (!isContractConfigured) {
     return (
-      <div className="banner banner-warn">
+      <div className="banner banner-warn" role="status">
         <strong>Contract not configured.</strong> Deploy ClaimLink, then set{" "}
-        <code>NEXT_PUBLIC_CLAIMLINK_ADDRESS</code> in <code>web/.env.local</code>{" "}
-        and restart the dev server.
+        <code>NEXT_PUBLIC_CLAIMLINK_ADDRESS</code> in{" "}
+        <code>web/.env.local</code> and restart the dev server.
       </div>
     );
   }
@@ -22,14 +22,14 @@ export function NetworkBanner() {
   if (!wrong) return null;
 
   return (
-    <div className="banner banner-warn">
+    <div className="banner banner-warn" role="alert">
       <div className="banner-row">
         <span>
           <strong>Wrong network.</strong> ClaimLink runs on Monad Testnet.
         </span>
         <button
           type="button"
-          className="btn btn-warn"
+          className="btn btn-warn btn-sm"
           disabled={isPending}
           onClick={() => switchChain({ chainId: monadTestnet.id })}
         >

@@ -14,10 +14,11 @@ export function ConnectButton() {
     return (
       <button
         type="button"
-        className="btn btn-primary"
+        className="btn btn-primary btn-sm"
         disabled={isPending}
         onClick={() => {
-          const injected = connectors.find((c) => c.id === "injected") ?? connectors[0];
+          const injected =
+            connectors.find((c) => c.id === "injected") ?? connectors[0];
           if (injected) connect({ connector: injected });
         }}
       >
@@ -29,21 +30,23 @@ export function ConnectButton() {
   const wrongNetwork = chainId !== monadTestnet.id;
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="wallet-cluster">
       {wrongNetwork && (
         <button
           type="button"
-          className="btn btn-warn"
+          className="btn btn-warn btn-sm"
           disabled={isSwitching}
           onClick={() => switchChain({ chainId: monadTestnet.id })}
         >
           {isSwitching ? "Switching…" : "Switch to Monad"}
         </button>
       )}
-      <span className="font-mono text-sm text-[var(--ink-muted)]">
-        {shortAddress(address!)}
-      </span>
-      <button type="button" className="btn btn-ghost" onClick={() => disconnect()}>
+      <span className="wallet-addr mono">{shortAddress(address!)}</span>
+      <button
+        type="button"
+        className="btn btn-ghost btn-sm"
+        onClick={() => disconnect()}
+      >
         Disconnect
       </button>
     </div>

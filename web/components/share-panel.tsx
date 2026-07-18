@@ -58,7 +58,11 @@ export function SharePanel({
   }
 
   return (
-    <div className={compact ? "share-panel share-panel-compact" : "share-panel"}>
+    <div
+      className={
+        compact ? "share-panel share-panel-compact" : "share-panel"
+      }
+    >
       {!compact && (
         <div className="share-qr-wrap">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -74,21 +78,28 @@ export function SharePanel({
       )}
 
       <div className="share-actions">
+        <p className="share-url mono truncate" title={url}>
+          {url}
+        </p>
         <button
           type="button"
-          className="btn btn-primary w-full"
+          className="btn btn-primary btn-block"
           onClick={() => copy(url, "link")}
         >
           {copiedLink ? "Link copied" : "Copy link"}
         </button>
         <button
           type="button"
-          className="btn btn-ghost w-full"
+          className="btn btn-ghost btn-block"
           onClick={() => copy(text, "msg")}
         >
           {copiedMsg ? "Message copied" : "Copy chat message"}
         </button>
-        <button type="button" className="btn btn-ghost w-full" onClick={nativeShare}>
+        <button
+          type="button"
+          className="btn btn-ghost btn-block"
+          onClick={nativeShare}
+        >
           Share…
         </button>
         <p className="share-preview">{text}</p>

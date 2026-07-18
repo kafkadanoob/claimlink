@@ -9,9 +9,11 @@ export default async function ClaimPage({
 
   if (!/^\d+$/.test(id) || id === "0") {
     return (
-      <div className="card">
-        <h2 className="card-title">Invalid claim</h2>
-        <p className="card-sub">Claim ids are positive numbers.</p>
+      <div className="claim-slip receipt-shell">
+        <div className="claim-slip__body">
+          <h2 className="card-title">Invalid claim</h2>
+          <p className="card-sub">Claim ids are positive numbers.</p>
+        </div>
       </div>
     );
   }
