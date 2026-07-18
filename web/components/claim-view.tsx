@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import {
   useAccount,
   useReadContract,
@@ -45,10 +45,9 @@ export function ClaimView({ id }: { id: string }) {
     hash: txHash,
   });
 
-  if (isSuccess) {
-    // keep UI fresh after pay/cancel
-    void refetch();
-  }
+  useEffect(() => {
+    if (isSuccess) void refetch();
+  }, [isSuccess, refetch]);
 
   const missing =
     !claim ||
