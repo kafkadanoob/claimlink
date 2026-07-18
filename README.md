@@ -55,8 +55,8 @@ ClaimLink is a **pay-by-link claim** on Monad:
 
 | | |
 |--|--|
-| **App** | _TBD after Vercel_ |
-| **Contract** | _TBD after testnet deploy_ |
+| **App** | _TBD after Vercel_ (local: `npm run dev` in `web/`) |
+| **Contract** | [`0x0aEa5597281C5d7B458F922BB16ed05DF9c55f1D`](https://testnet.monadexplorer.com/address/0x0aEa5597281C5d7B458F922BB16ed05DF9c55f1D) |
 | **Network** | Monad Testnet (chain id `10143`) |
 | **Faucet** | https://faucet.monad.xyz |
 
@@ -153,7 +153,7 @@ Open http://localhost:3000
 | **Category** | Monad Testnet |
 | **Project URL** | _Vercel_ |
 | **Github** | _public repo_ |
-| **Contract** | _deployed address_ |
+| **Contract** | `0x0aEa5597281C5d7B458F922BB16ed05DF9c55f1D` |
 | **Demo video** | Use script above, ≤3 min |
 | **Post URL** | X post with real fronted-expense story + #BuildAnything |
 
