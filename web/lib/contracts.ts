@@ -1,5 +1,10 @@
 export const CLAIMLINK_ADDRESS = (process.env
-  .NEXT_PUBLIC_CLAIMLINK_ADDRESS || "0x0000000000000000000000000000000000000000") as `0x${string}`;
+  .NEXT_PUBLIC_CLAIMLINK_ADDRESS ||
+  "0x0000000000000000000000000000000000000000") as `0x${string}`;
+
+export const isContractConfigured =
+  !!CLAIMLINK_ADDRESS &&
+  CLAIMLINK_ADDRESS !== "0x0000000000000000000000000000000000000000";
 
 export const claimLinkAbi = [
   {
@@ -11,6 +16,20 @@ export const claimLinkAbi = [
       { name: "memo", type: "string" },
     ],
     outputs: [{ name: "id", type: "uint256" }],
+  },
+  {
+    type: "function",
+    name: "createEqualClaims",
+    stateMutability: "nonpayable",
+    inputs: [
+      { name: "totalAmount", type: "uint128" },
+      { name: "parts", type: "uint8" },
+      { name: "memo", type: "string" },
+    ],
+    outputs: [
+      { name: "firstId", type: "uint256" },
+      { name: "created", type: "uint8" },
+    ],
   },
   {
     type: "function",
@@ -96,6 +115,17 @@ export const claimLinkAbi = [
       { name: "creditor", type: "address", indexed: true },
     ],
   },
+  {
+    type: "event",
+    name: "EqualClaimsCreated",
+    inputs: [
+      { name: "creditor", type: "address", indexed: true },
+      { name: "firstId", type: "uint256", indexed: true },
+      { name: "parts", type: "uint8", indexed: false },
+      { name: "eachAmount", type: "uint128", indexed: false },
+      { name: "memo", type: "string", indexed: false },
+    ],
+  },
 ] as const;
 
 export const CLAIM_STATUS = {
@@ -115,3 +145,10 @@ export type Claim = {
   payer: `0x${string}`;
   memo: string;
 };
+
+export const PRESETS = [
+  { label: "Uber", amount: "0.5", memo: "Uber from airport" },
+  { label: "Dinner", amount: "1.2", memo: "Dinner — I put the card down" },
+  { label: "Tickets", amount: "2", memo: "Concert tickets I bought" },
+  { label: "Groceries", amount: "0.8", memo: "Shared groceries this week" },
+] as const;

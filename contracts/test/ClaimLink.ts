@@ -27,7 +27,7 @@ describe("ClaimLink", function () {
     const c = await claimLink.getClaim(1);
     expect(c.creditor).to.equal(creditor.address);
     expect(c.amount).to.equal(amount);
-    expect(c.status).to.equal(0); // Open
+    expect(c.status).to.equal(0);
     expect(c.memo).to.equal(memo);
     expect(c.payer).to.equal(ethers.ZeroAddress);
     expect(await claimLink.claimCount()).to.equal(1n);
@@ -45,7 +45,7 @@ describe("ClaimLink", function () {
     expect(after - before).to.equal(amount);
 
     const c = await claimLink.getClaim(1);
-    expect(c.status).to.equal(1); // Paid
+    expect(c.status).to.equal(1);
     expect(c.payer).to.equal(debtor.address);
     expect(c.paidAt).to.be.gt(0);
   });
@@ -72,7 +72,7 @@ describe("ClaimLink", function () {
       .withArgs(1n, creditor.address);
 
     const c = await claimLink.getClaim(1);
-    expect(c.status).to.equal(2); // Cancelled
+    expect(c.status).to.equal(2);
 
     await expect(
       claimLink.connect(debtor).pay(1, { value: amount })
@@ -101,5 +101,43 @@ describe("ClaimLink", function () {
     await expect(
       claimLink.connect(debtor).pay(99, { value: amount })
     ).to.be.revertedWithCustomError(claimLink, "ClaimMissing");
+  });
+
+  it("createEqualClaims mints N independent claims (not a pot)", async function () {
+    const total = ethers.parseEther("3");
+    await expect(
+      claimLink.connect(creditor).createEqualClaims(total, 3, "Dinner table")
+    )
+      .to.emit(claimLink, "EqualClaimsCreated")
+      .withArgs(
+        creditor.address,
+        1n,
+        3,
+        ethers.parseEther("1"),
+        "Dinner table"
+      );
+
+    expect(await claimLink.claimCount()).to.equal(3n);
+
+    const c1 = await claimLink.getClaim(1);
+    const c2 = await claimLink.getClaim(2);
+    const c3 = await claimLink.getClaim(3);
+    expect(c1.amount + c2.amount + c3.amount).to.equal(total);
+    expect(c1.status).to.equal(0);
+    expect(c2.creditor).to.equal(creditor.address);
+
+    // each claim is paid independently
+    await claimLink.connect(debtor).pay(2, { value: c2.amount });
+    expect((await claimLink.getClaim(2)).status).to.equal(1);
+    expect((await claimLink.getClaim(1)).status).to.equal(0);
+  });
+
+  it("reverts bad equal-split parts", async function () {
+    await expect(
+      claimLink.connect(creditor).createEqualClaims(amount, 1, memo)
+    ).to.be.revertedWithCustomError(claimLink, "BadParts");
+    await expect(
+      claimLink.connect(creditor).createEqualClaims(amount, 9, memo)
+    ).to.be.revertedWithCustomError(claimLink, "BadParts");
   });
 });

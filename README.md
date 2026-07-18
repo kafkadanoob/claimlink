@@ -2,35 +2,52 @@
 
 **I fronted. Here’s your share.**
 
-One-link onchain payment claims for money you already paid IRL. Create a claim → drop the URL in any chat → they pay on **Monad** → both of you get a permanent **Paid** receipt.
+Post-front payment claims on **Monad**: you already paid IRL → create a claim link → drop it in any chat → they pay → the **same URL** is the permanent receipt.
 
 Built for the [BuildAnything Spark Hackathon](https://buildanything.so/hackathons/spark).
 
+> Not a group bill splitter. Not a pot. Not Splitwise.  
+> **1:1 claim links** (or N independent links when you covered the table).
+
 ---
 
-## Problem
+## Problem (submission copy)
 
-You front cash for friends (Uber, dinner, tickets). Tracking apps need everyone to sign up. Payment apps need the same network. Texts get ignored. You need **settlement + shared truth**, not another group ledger.
+I keep fronting money for friends — Uber, dinner, tickets. Tracking apps need everyone to sign up. Payment apps need the same network. Texts get ignored. I need **settlement + shared truth**, not another ledger I’ll nag people to clear.
 
 ## Solution
 
-ClaimLink is a **1:1 payment claim link**:
+ClaimLink is a **pay-by-link claim** on Monad:
 
-1. Connect wallet → enter amount + memo → create claim  
-2. Share `/c/<id>` (WhatsApp, iMessage, Telegram — no install)  
-3. Friend opens link → pays exact MON → status flips to **Paid**  
-4. Same link is the receipt forever  
+1. Connect wallet → amount + memo (what you fronted)  
+2. Share `/c/<id>` in WhatsApp / iMessage / Telegram — no install for them  
+3. They pay exact MON → status **Paid**  
+4. Same link is the human-readable receipt forever  
 
-## Not a group bill splitter
+**Equal split mode:** you fronted the whole table → mint N **independent** 1:1 claims (one link per friend). Still not a shared pot — they can all pay in parallel.
 
-| Group pot splitters | **ClaimLink** |
-|---------------------|---------------|
-| Multi-participant pots | **One creditor, one claim, one pay** |
-| Creator often funds escrow | Creditor **does not** lock funds |
-| Addresses / group setup | **Link is enough** |
-| Accounting over a trip | **Post-front settlement** right after you paid IRL |
+---
 
-Same problem space as Venmo requests / Splitwise settle-up. Different product: **pay-by-link with onchain proof**.
+## Hard differentiation
+
+| Group pot splitters (e.g. multi-party escrow) | **ClaimLink** |
+|-----------------------------------------------|---------------|
+| N participants + shared pot | **1 creditor → 1 claim → 1 pay** |
+| Creator often funds escrow | Creditor **never** locks funds |
+| Need addresses / group setup | **Link is enough** |
+| Trip accounting over days | **Post-front** moment: cash already spent IRL |
+| One settle path for the group | Optional N **independent** links (parallel pays) |
+
+---
+
+## Why Monad
+
+| Trait | Why it matters here |
+|-------|---------------------|
+| Very low fees | $6–$40 friend debts stay viable |
+| Fast finality | Paid at the curb / table before you leave |
+| High TPS / parallel exec | Whole table can hit Pay on separate links at once |
+| Full EVM | Normal wallets, no custom chain UX tax |
 
 ---
 
@@ -38,55 +55,63 @@ Same problem space as Venmo requests / Splitwise settle-up. Different product: *
 
 | | |
 |--|--|
-| **App** | _TBD after Vercel deploy_ |
+| **App** | _TBD after Vercel_ |
 | **Contract** | _TBD after testnet deploy_ |
-| **Network** | Monad Testnet |
-| **Explorer** | _TBD_ |
+| **Network** | Monad Testnet (chain id `10143`) |
+| **Faucet** | https://faucet.monad.xyz |
+
+---
+
+## Demo script (≤90s) — beat the room
+
+1. **Scene (10s):** “I put my card down for the Uber. They said they’d send it. They didn’t.”  
+2. **Create (20s):** Preset **Uber** → Create claim → **Copy chat message** + show QR.  
+3. **Pay (30s):** Second wallet opens link → **Pay exact MON** → **PAID** stamp.  
+4. **Proof (15s):** Refresh same URL — permanent receipt. Optional: **Dinner + equal split** → 3 links → two wallets pay in parallel.  
+5. **Close (10s):** “No group app. No pot. Just a claim link on Monad.”
 
 ---
 
 ## How it works
 
 ```
-Creditor                         Debtor
-   |                                |
-   |-- createClaim(amount, memo) -> |
-   |<- claim id + /c/id link -------|
-   |                                |
-   |         share URL in chat      |
-   | -----------------------------> |
-   |                                |-- pay(id) + value
-   |<- MON + ClaimPaid event -------|
-   |                                |
-   both open /c/id → status Paid
+Creditor                              Debtor(s)
+   |                                     |
+   |-- createClaim / createEqualClaims ->|
+   |<- /c/id link(s) --------------------|
+   |         share in any chat           |
+   | ----------------------------------> |
+   |                                     |-- pay(id) + exact value
+   |<- MON + Paid receipt ---------------|
 ```
+
+### Contract surface
+
+- `createClaim(amount, memo)`  
+- `createEqualClaims(totalAmount, parts, memo)` — N independent claims  
+- `pay(id)` payable exact amount → transfers to creditor  
+- `cancel(id)` creditor only  
+- `getClaim(id)` / `claimCount()`
 
 ---
 
 ## Tech stack
 
 - **Contract:** Solidity 0.8.24 · Hardhat  
-- **Web:** Next.js (App Router) · TypeScript · Tailwind  
+- **Web:** Next.js · TypeScript · receipt-first UI  
 - **Web3:** wagmi · viem  
 - **Chain:** Monad Testnet  
 
-## Repo layout
-
 ```
 claimlink/
-├── plan.md              # full product + build plan
-├── contracts/           # ClaimLink.sol, tests, deploy
-└── web/                 # Next.js app
+├── plan.md
+├── contracts/
+└── web/
 ```
 
 ---
 
 ## Local development
-
-### Prerequisites
-
-- Node.js 20+
-- Wallet with Monad testnet MON ([faucet](https://faucet.monad.xyz))
 
 ### Contract
 
@@ -97,16 +122,10 @@ npm test
 npm run compile
 ```
 
-Deploy (set `PRIVATE_KEY` and RPC in `contracts/.env`):
+Deploy (`contracts/.env` with `PRIVATE_KEY=`):
 
 ```bash
 npm run deploy:testnet
-```
-
-Copy the printed address into `web/.env.local`:
-
-```
-NEXT_PUBLIC_CLAIMLINK_ADDRESS=0x...
 ```
 
 ### Web
@@ -115,29 +134,28 @@ NEXT_PUBLIC_CLAIMLINK_ADDRESS=0x...
 cd web
 npm install
 cp .env.example .env.local
-# fill env values
+# set NEXT_PUBLIC_CLAIMLINK_ADDRESS=0x...
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://localhost:3000
 
 ---
 
-## Demo script (≤90s)
+## Spark submission fields
 
-1. **Problem:** “I paid the Uber. I don’t want another app or a week of DMs.”  
-2. **Create:** amount + memo → Create Claim → copy link  
-3. **Pay:** second wallet opens link → Pay → **Paid**  
-4. **Proof:** refresh same URL → permanent receipt  
-
----
-
-## Submission (Spark)
-
-- **Name:** ClaimLink  
-- **Category:** Monad Testnet  
-- **Problem / Solution:** see above  
-- **Project URL / GitHub / Contract / Demo video / Social post:** fill at ship time  
+| Field | Value |
+|-------|--------|
+| **Name** | ClaimLink |
+| **Description** | One-link onchain payment claims for money you already fronted IRL |
+| **Problem** | Fronting cash for friends; chasing settlement across apps and texts |
+| **Solution** | Create claim → share URL → they pay on Monad → shared Paid receipt |
+| **Category** | Monad Testnet |
+| **Project URL** | _Vercel_ |
+| **Github** | _public repo_ |
+| **Contract** | _deployed address_ |
+| **Demo video** | Use script above, ≤3 min |
+| **Post URL** | X post with real fronted-expense story + #BuildAnything |
 
 ---
 

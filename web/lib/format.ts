@@ -2,8 +2,8 @@ import { formatEther, parseEther } from "viem";
 
 export function monToWei(mon: string): bigint {
   const trimmed = mon.trim();
-  if (!trimmed || Number.isNaN(Number(trimmed))) {
-    throw new Error("Enter a valid amount");
+  if (!trimmed || Number.isNaN(Number(trimmed)) || Number(trimmed) <= 0) {
+    throw new Error("Enter a valid amount greater than 0");
   }
   return parseEther(trimmed);
 }
@@ -38,8 +38,12 @@ export function rememberClaimId(id: string | number | bigint) {
   const existing = loadRememberedClaimIds();
   if (!existing.includes(s)) {
     existing.unshift(s);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.slice(0, 50)));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.slice(0, 80)));
   }
+}
+
+export function rememberClaimIds(ids: Array<string | number | bigint>) {
+  for (const id of ids) rememberClaimId(id);
 }
 
 export function loadRememberedClaimIds(): string[] {
@@ -52,4 +56,9 @@ export function loadRememberedClaimIds(): string[] {
   } catch {
     return [];
   }
+}
+
+export function originUrl(path: string): string {
+  if (typeof window === "undefined") return path;
+  return `${window.location.origin}${path.startsWith("/") ? path : `/${path}`}`;
 }
