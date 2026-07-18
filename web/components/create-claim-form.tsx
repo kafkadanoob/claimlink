@@ -284,70 +284,102 @@ export function CreateClaimForm() {
 
         {createdIds.length > 0 && (
           <div className="success-stack" role="status">
-            <p className="success-title">
-              {createdIds.length === 1
-                ? `Claim #${createdIds[0]} is live — drop this in the chat.`
-                : `${createdIds.length} separate claim links live. Friends can pay at the same time.`}
-            </p>
-            {createdIds.length > 1 && (
-              <p className="success-sub">
-                Separate claims — friends can pay at the same time.
-              </p>
-            )}
-
             {createdIds.length === 1 ? (
-              <div className="success-slip">
-                <div className="success-slip__meta">
-                  <StatusBadge status={0} />
-                  <span className="mono-id">#{createdIds[0]}</span>
-                </div>
-                <p className="success-amount">
-                  <span className="num">{amount}</span>{" "}
-                  <span className="unit">MON</span>
+              <>
+                <p className="success-title">
+                  Claim #{createdIds[0]} is live — drop this in the chat.
                 </p>
-                <p className="success-memo">For: {memo}</p>
-                <button
-                  type="button"
-                  className="link-btn"
-                  onClick={() => router.push(`/c/${createdIds[0]}`)}
-                >
-                  Open claim →
-                </button>
-                <SharePanel
-                  url={originUrl(`/c/${createdIds[0]}`)}
-                  memo={memo}
-                  amountMon={amount}
-                />
-              </div>
+                <div className="success-slip">
+                  <div className="success-slip__meta">
+                    <StatusBadge status={0} />
+                    <span className="mono-id">#{createdIds[0]}</span>
+                  </div>
+                  <p className="success-amount">
+                    <span className="num">{amount}</span>{" "}
+                    <span className="unit">MON</span>
+                  </p>
+                  <p className="success-memo">For: {memo}</p>
+                  <button
+                    type="button"
+                    className="link-btn"
+                    onClick={() => router.push(`/c/${createdIds[0]}`)}
+                  >
+                    Open claim →
+                  </button>
+                  <SharePanel
+                    url={originUrl(`/c/${createdIds[0]}`)}
+                    memo={memo}
+                    amountMon={amount}
+                  />
+                </div>
+              </>
             ) : (
-              <ul className="created-list">
-                {createdIds.map((id) => {
-                  const url = originUrl(`/c/${id}`);
-                  return (
-                    <li key={id} className="created-item">
-                      <div className="created-item-head">
-                        <div className="created-item-title">
-                          <StatusBadge status={0} />
-                          <button
-                            type="button"
-                            className="link-btn"
-                            onClick={() => router.push(`/c/${id}`)}
-                          >
-                            Claim #{id}
-                          </button>
+              <>
+                <p className="success-title">Your claims are ready.</p>
+                <p className="success-sub">
+                  Each person has a separate link. Keep the settlement board to
+                  see who has paid.
+                </p>
+                {hash && (
+                  <div className="success-board-actions">
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => router.push(`/settlement/${hash}`)}
+                    >
+                      Open settlement board
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost"
+                      onClick={async () => {
+                        const boardUrl = originUrl(`/settlement/${hash}`);
+                        try {
+                          await navigator.clipboard.writeText(boardUrl);
+                        } catch {
+                          window.prompt("Copy board link:", boardUrl);
+                        }
+                      }}
+                    >
+                      Copy board link
+                    </button>
+                  </div>
+                )}
+                <ul className="created-list">
+                  {createdIds.map((id, index) => {
+                    const url = originUrl(`/c/${id}`);
+                    const individualMon =
+                      perPersonPreview == null
+                        ? amount
+                        : index === 0
+                          ? perPersonPreview.first
+                          : perPersonPreview.each;
+                    return (
+                      <li key={id} className="created-item">
+                        <div className="created-item-head">
+                          <div className="created-item-title">
+                            <StatusBadge status={0} />
+                            <button
+                              type="button"
+                              className="link-btn"
+                              onClick={() => router.push(`/c/${id}`)}
+                            >
+                              Claim #{id}
+                            </button>
+                          </div>
+                          <span className="hint mono truncate">{url}</span>
                         </div>
-                        <span className="hint mono truncate">{url}</span>
-                      </div>
-                      <SharePanel
-                        url={url}
-                        memo={memo}
-                        amountMon={amount}
-                        compact
-                      />
-                    </li>
-                  );
-                })}
-              </ul>
+                        <SharePanel
+                          url={url}
+                          memo={memo}
+                          amountMon={individualMon}
+                          compact
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
             )}
           </div>
         )}
