@@ -1,0 +1,32 @@
+# deps
+node_modules/
+web/node_modules/
+contracts/node_modules/
+
+# build
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+contracts/coverage/
+web/.next/
+web/out/
+web/dist/
+
+# env
+.env
+.env.local
+web/.env
+web/.env.local
+contracts/.env
+
+# ide / os
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# foundry (if used later)
+contracts/out/
+contracts/broadcast/
+contracts/cache_forge/
