@@ -796,8 +796,8 @@ code {
 }
 
 .btn-sm {
-  min-height: 40px;
-  padding: 0.45rem 0.8rem;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
   font-size: var(--text-sm);
 }
 
