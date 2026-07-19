@@ -43,18 +43,20 @@ export default function RootLayout({
             </div>
             <main className="main">{children}</main>
             <footer className="footer">
-              <span className="footer-mark">ClaimLink</span>
-              <span className="footer-sep" aria-hidden>
-                ·
+              <span className="footer-product">
+                <span className="footer-mark">ClaimLink</span>{" "}
+                <span className="footer-sep" aria-hidden>
+                  ·
+                </span>{" "}
+                post-front 1:1 claims on Monad · not a group pot ·{" "}
+                <a
+                  href="https://buildanything.so/hackathons/spark"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Spark
+                </a>
               </span>
-              post-front 1:1 claims on Monad · not a group pot ·{" "}
-              <a
-                href="https://buildanything.so/hackathons/spark"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Spark
-              </a>
               <span className="footer-credit">
                 Built by Tolu for Build Anything on Monad.
               </span>

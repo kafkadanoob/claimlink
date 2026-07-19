@@ -282,9 +282,10 @@ code {
   color: var(--color-muted);
   font-size: var(--text-sm);
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 0.35rem;
-  align-items: baseline;
+  align-items: center;
+  text-align: center;
 }
 
 .footer-mark {
@@ -299,8 +300,9 @@ code {
   text-underline-offset: 2px;
 }
 
+.footer-product,
 .footer-credit {
-  flex-basis: 100%;
+  width: 100%;
 }
 
 /* ── Home layout ───────────────────────────────────────────── */
