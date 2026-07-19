@@ -106,7 +106,6 @@ Creditor                              Debtor(s)
 
 ```
 claimlink/
-├── plan.md
 ├── contracts/
 └── web/
 ```
