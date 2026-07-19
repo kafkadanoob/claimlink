@@ -19,7 +19,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ClaimLink — I already paid. Bill them.",
+  title: "ClaimLink: I already paid. Bill them.",
   description:
     "Post-front payment claims on Monad. Create a link after you pay IRL. Friends pay. Same URL is the permanent receipt. Not a group pot.",
 };
@@ -55,6 +55,9 @@ export default function RootLayout({
               >
                 Spark
               </a>
+              <span className="footer-credit">
+                Built by Tolu for Build Anything on Monad.
+              </span>
             </footer>
           </div>
         </Providers>

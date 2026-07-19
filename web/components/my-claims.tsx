@@ -23,6 +23,19 @@ const EMPTY_IDS: string[] = [];
 let localIdsCache: string[] = EMPTY_IDS;
 let localIdsKey = "";
 
+function BackToClaimLink() {
+  return (
+    <Link
+      href="/"
+      className="btn btn-ghost btn-sm mb-4"
+      aria-label="Back to ClaimLink"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Back to ClaimLink</span>
+    </Link>
+  );
+}
+
 function getLocalClaimIdsSnapshot(): string[] {
   const ids = loadRememberedClaimIds();
   const key = ids.join(",");
@@ -86,6 +99,7 @@ export function MyClaims() {
     return (
       <div className="claim-slip receipt-shell">
         <div className="claim-slip__body">
+          <BackToClaimLink />
           <h2 className="card-title">My claims</h2>
           <p className="card-sub mb-4">
             Connect to see claims you created (onchain scan + this device).
@@ -100,6 +114,7 @@ export function MyClaims() {
     return (
       <div className="claim-slip receipt-shell">
         <div className="claim-slip__body">
+          <BackToClaimLink />
           <h2 className="card-title">My claims</h2>
           <p className="card-sub">Configure the contract address first.</p>
         </div>
@@ -122,6 +137,7 @@ export function MyClaims() {
   return (
     <div className="claim-slip receipt-shell">
       <div className="claim-slip__body">
+        <BackToClaimLink />
         <h2 className="card-title">My claims</h2>
         <p className="card-sub">
           For {shortAddress(address!)}. Recent claims load from the chain (last{" "}

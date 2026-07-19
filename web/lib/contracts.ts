@@ -148,7 +148,7 @@ export type Claim = {
 
 export const PRESETS = [
   { label: "Uber", amount: "0.5", memo: "Uber from airport" },
-  { label: "Dinner", amount: "1.2", memo: "Dinner — I put the card down" },
+  { label: "Dinner", amount: "1.2", memo: "Dinner. I put the card down." },
   { label: "Tickets", amount: "2", memo: "Concert tickets I bought" },
   { label: "Groceries", amount: "0.8", memo: "Shared groceries this week" },
 ] as const;

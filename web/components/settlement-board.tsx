@@ -72,8 +72,8 @@ export function SettlementBoard({ txHash }: { txHash: string }) {
         <p className="context-label">ClaimLink · Settlement board</p>
         <h1 className="settlement-h1">Fronted once. Settling separately.</h1>
         <p className="settlement-support">
-          Each person gets their own claim. Payments go directly to you—never
-          into a shared pot.
+          Each person gets their own claim. Payments go directly to you. They
+          never go into a shared pot.
         </p>
         <div className="settlement-header__actions">
           <button type="button" className="btn btn-primary" onClick={copyBoard}>

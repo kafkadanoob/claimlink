@@ -144,7 +144,7 @@ export function ClaimView({ id }: { id: string }) {
           </h1>
           <p className="receipt-subline">
             {isOpen
-              ? "Open — exact amount required"
+              ? "Open. Exact amount required."
               : isPaid
                 ? "Settled on Monad"
                 : "Cancelled"}
@@ -215,7 +215,7 @@ export function ClaimView({ id }: { id: string }) {
 
           {justPaid && isPaid && (
             <div className="paid-banner" role="status">
-              Settled. Same link is the permanent receipt — screenshot it for
+              Settled. This link is the permanent receipt, so screenshot it for
               the group chat.
             </div>
           )}
@@ -224,8 +224,8 @@ export function ClaimView({ id }: { id: string }) {
             {isOpen && isCreditor && (
               <>
                 <p className="hint">
-                  Send this to the person who owes you. They open the link —
-                  no install.
+                  Send this to the person who owes you. They can open the link
+                  without installing anything.
                 </p>
                 <SharePanel
                   url={shareUrl}

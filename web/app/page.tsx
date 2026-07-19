@@ -34,8 +34,8 @@ export default function HomePage() {
       <aside className="home-footnote" aria-label="What ClaimLink is not">
         <p>
           <strong>Not a group pot.</strong> Each claim is one person, one exact
-          amount, one link. Equal-split only mints separate links — friends can
-          pay at the same time, never into a shared balance.
+          amount, one link. Equal-split only mints separate links. Friends can
+          pay at the same time without using a shared balance.
         </p>
       </aside>
     </div>

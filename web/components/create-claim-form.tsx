@@ -287,7 +287,7 @@ export function CreateClaimForm() {
             {createdIds.length === 1 ? (
               <>
                 <p className="success-title">
-                  Claim #{createdIds[0]} is live — drop this in the chat.
+                  Claim #{createdIds[0]} is live. Drop this in the chat.
                 </p>
                 <div className="success-slip">
                   <div className="success-slip__meta">

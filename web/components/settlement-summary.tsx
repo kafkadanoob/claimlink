@@ -47,7 +47,7 @@ export function SettlementSummaryPanel({
           </div>
         </dl>
         <p className="hint settlement-summary__note">
-          Each claim is paid directly to you—never into a shared pot.
+          Each claim is paid directly to you. It never goes into a shared pot.
         </p>
       </div>
     </section>

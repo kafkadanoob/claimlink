@@ -31,7 +31,7 @@ export function friendlyTxError(message: string | undefined): string {
     return "You rejected the transaction in your wallet.";
   }
   if (m.includes("badvalue") || m.includes("bad value")) {
-    return "Wrong amount — this claim needs the exact MON shown.";
+    return "Wrong amount. This claim needs the exact MON shown.";
   }
   if (m.includes("notopen") || m.includes("not open")) {
     return "This claim is no longer open (already paid or cancelled).";

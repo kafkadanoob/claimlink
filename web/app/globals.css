@@ -299,6 +299,10 @@ code {
   text-underline-offset: 2px;
 }
 
+.footer-credit {
+  flex-basis: 100%;
+}
+
 /* ── Home layout ───────────────────────────────────────────── */
 
 .home {
